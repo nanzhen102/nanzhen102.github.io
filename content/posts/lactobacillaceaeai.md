@@ -7,7 +7,7 @@ unlisted: true
 
 ## Summary
 
-***Lactobacillaceae*AI** is a chat agent on top of a curated *Lactobacillaceae* resource: 38 genera, 477 species and subspecies, and 289 old names mapped to current names. It runs on Claude Haiku 5.5 with 21 tools and answers only from what the tools return. On a 146-question benchmark, the same model answered 145 correctly with the tools and 51 without them. With the tools it refused 10 of 10 made-up species names (4 of 10 without) and gave the correct type strain 12 of 12 times (1 of 12 without). So far the chat box has cost about 2 CAD in total.
+***Lactobacillaceae*AI** is a chat agent on top of a curated *Lactobacillaceae* resource: 38 genera, 477 species and subspecies, and 307 old names mapped to current names. It runs on Claude Haiku 5.5 with 21 tools and answers only from what the tools return. On a 146-question benchmark, the same model answered 145 correctly with the tools and 51 without them. With the tools it refused 10 of 10 made-up species names (4 of 10 without) and gave the correct type strain 12 of 12 times (1 of 12 without). So far the chat box has cost about 2 CAD in total.
 
 ## One paper, 23 new genera
 
@@ -68,7 +68,7 @@ A bigger model helps. Giving the model something to look at helps more. To check
 
 ## What I built
 
-A curated *Lactobacillaceae* resource on my website: **38 genera, 477 species and subspecies, and 289 old names mapped to the name each one has now**. Each name carries its authority, DOI, type strain and type-strain genome, with fermentation type, metabolism and lifestyle alongside ([nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)).
+A curated *Lactobacillaceae* resource on my website: **38 genera, 477 species and subspecies, and 307 old names mapped to the name each one has now**. Each name carries its authority, DOI, type strain and type-strain genome, with fermentation type, metabolism and lifestyle alongside ([nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)).
 
 On top of it sits ***Lactobacillaceae*AI**, a chat box that answers only from that resource.
 
