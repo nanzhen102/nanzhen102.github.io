@@ -4,6 +4,12 @@ date: 2026-11-29
 ---
 Nanzhen Qiao, November 2026
 
+<video controls autoplay muted playsinline loop preload="metadata" poster="lactobacillaceaeai-demo-poster.jpg" style="display:block;width:100%;max-width:560px;margin:1.2rem auto .4rem;border-radius:12px;border:1px solid var(--lightgray)" aria-label="Video: LactobacillaceaeAI answering two questions in the chat box">
+<source src="lactobacillaceaeai-demo.mp4" type="video/mp4">
+</video>
+
+**Video.** *Lactobacillaceae*AI answering two questions in its live chat box (Figure 2): a real run, 30 November 2026, with the waits sped up.
+
 ## Summary
 
 ***Lactobacillaceae*AI** is a chat assistant that answers questions about *Lactobacillaceae* from a curated resource kept by [Nanzhen Qiao](https://nanzhen102.github.io) and [Michael Gänzle](https://apps.ualberta.ca/directory/person/mgaenzle). It runs on Claude Haiku 5.5 (Anthropic's fastest, cheapest model) with 21 tools. On 146 test questions, the same model scored **145 with the tools** and **51 without**; with tools, it rejected all 10 made-up species (4 without) and gave the right type strain 12 of 12 times (1 without).
@@ -78,12 +84,6 @@ To see the difference, I asked three AIs the same question (Figure 1):
 ## The curated resource
 
 The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain and type-strain genome; fermentation type, lifestyle and metabolism are recorded too (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it, and every answer comes with sources you can check!
-
-<video controls muted playsinline loop preload="metadata" poster="lactobacillaceaeai-demo-poster.jpg" style="display:block;width:100%;max-width:560px;margin:1.2rem auto .4rem;border-radius:12px;border:1px solid var(--lightgray)" aria-label="Video: LactobacillaceaeAI answering two questions in the chat box">
-<source src="lactobacillaceaeai-demo.mp4" type="video/mp4">
-</video>
-
-**Video.** *Lactobacillaceae*AI answering two questions in the chat box below: a real run, 30 November 2026, with the waits sped up.
 
 ✨✨👇 **Try it.** Click an example below, or ask your own question!
 
