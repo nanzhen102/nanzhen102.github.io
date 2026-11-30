@@ -3,7 +3,7 @@ title: "LactobacillaceaeAI: answers from an expert-curated source, not from memo
 date: 2026-11-29
 unlisted: true
 ---
-November 2026
+Nanzhen Qiao · November 2026
 
 ## Summary
 
@@ -248,7 +248,7 @@ The best figure for this post is the chat box itself. Open [nanzhen102.github.io
 
 Please cite this post as:
 
-Nanzhen Qiao, Noah Legall, Michael Gänzle, "LactobacillaceaeAI: answers from an expert-curated source, not from memory", November 2026. https://nanzhen102.github.io/posts/lactobacillaceaeai
+Nanzhen Qiao, "LactobacillaceaeAI: answers from an expert-curated source, not from memory", November 2026. https://nanzhen102.github.io/posts/lactobacillaceaeai
 
 ## References
 
