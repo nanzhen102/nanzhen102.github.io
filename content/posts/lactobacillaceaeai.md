@@ -415,7 +415,7 @@ The resource on my website covers **38 genera, 477 species and subspecies, and 3
   else restore();
 })();</script>
 
-**Figure 2.** The live agent. Click an example or ask your own question.
+**Figure 2.** The live *Lactobacillaceae*AI chat box.
 
 ## How it works
 
