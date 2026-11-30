@@ -78,7 +78,7 @@ To see the difference, I asked three AIs the same question (Figure 1):
 
 ## The curated resource
 
-The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain and type-strain genome; fermentation type, lifestyle and metabolism are recorded too (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it, so its answers are trustworthy and verifiable!
+The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain and type-strain genome; fermentation type, lifestyle and metabolism are recorded too (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it, and every answer comes with sources you can check!
 
 ✨✨👇 **Try it.** Click an example below, or ask your own question!
 
