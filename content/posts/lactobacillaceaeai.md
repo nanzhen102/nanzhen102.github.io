@@ -35,17 +35,23 @@ A curated *Lactobacillaceae* resource on my website: **38 genera, 477 species an
 
 On top of it sits ***Lactobacillaceae*AI**, a chat box that answers only from that resource.
 
-![[lactobacillaceaeai-demo.gif]]
-**Figure 1.** The live chat box on the website, recorded 27 November 2026. Two questions: an old name (*Lactobacillus casei*), answered with its current name, and a made-up name (*Lactobacillus fictus*), answered with "not in the database". The answers are shown as text below.
+![[lactobacillaceaeai-demo.gif|380]]
+
+**Figure 1.** The live chat box on the website, recorded 29 November 2026. Two questions: an old name (*Lactobacillus casei*), answered with its current name, and a made-up name (*Lactobacillus fictus*), answered with "not in the database". The answers are shown as text below.
 
 The two answers, as text:
 
 > **Q:** What is *Lactobacillus casei* called now?
-> **A:** ***Lacticaseibacillus casei*** (formerly *Lactobacillus casei*) is the current name. It was validly published under the ICNP, with authority (Orla-Jensen 1916) Zheng et al. 2020, and LPSN lists it as the correct name. …
+>
+> **A:** ***Lactobacillus casei*** **is now *Lacticaseibacillus casei*** (authority: (Orla-Jensen 1916) Zheng et al. 2020). The name is validly published under the ICNP, per LPSN (10.83108/rn.10711). This site's name map records the change, taken from LactoTax (LactoTax 2025-04-02).
+>
 > *looked up: map_old_name*
 
 > **Q:** What is the type strain of *Lactobacillus fictus*?
-> **A:** ***Lactobacillus fictus*** **is not in the database**, so I can't give its type strain. Did you mean one of these? …
+>
+> **A:** **The database has no record of *Lactobacillus fictus*, so I cannot give its type strain.** Did you mean one of these? …
+>
+> *looked up: lookup_species*
 
 The second answer matters more than the first.
 
@@ -53,45 +59,86 @@ The second answer matters more than the first.
 
 An agent is a model, a set of tools, and a loop. The model reads the question and picks a tool. The tool runs, and its result goes back to the model, which either calls another tool or writes the answer. The Hugging Face agents course calls this the [Thought → Action → Observation cycle](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure); the pattern comes from [ReAct](https://arxiv.org/abs/2210.03629). Anthropic calls the building block an [augmented LLM](https://www.anthropic.com/engineering/building-effective-agents): a model with retrieval, tools and memory.
 
-![[lactobacillaceaeai-loop.png]]
-**Figure 2.** How *Lactobacillaceae*AI answers a question. The model picks a tool (Action), reads what the tool returns (Observation), and repeats for at most 8 steps before writing the answer. The offline tools read the curated resource; every DOI, accession or link in the answer comes back from a tool.
-
-*Lactobacillaceae*AI runs on Claude Haiku 5.5 with **21 tools**, and stops after at most 8 steps:
-
-- **15 offline lookups** on the curated tables: old name → current name, species, genus, type-strain genome, fermentation type, 13 carbohydrate pathways, which genera encode an enzyme, lifestyle, isolation source, names per year.
-- **4 live checks** against NCBI Taxonomy, NCBI Datasets, LPSN and PubMed, for "is this still current?".
-- **2 literature searches**: the 381 papers LPSN links to these names, and the full text of 8 core papers.
-
-The model never types a DOI, an accession or a link itself. Tools return them. The idea is the same as [GeneGPT](https://doi.org/10.1093/bioinformatics/btae075), which had a model call NCBI's web APIs instead of recalling gene facts.
-
 <style>
-.lt-fig{margin:1.6rem 0;border:1px solid var(--lightgray);border-radius:10px;padding:1rem 1rem .6rem;background:var(--light)}
-.lt-fig input{position:absolute;opacity:0;pointer-events:none}
-.lt-q{font-size:.95rem;margin:0 0 .8rem;color:var(--dark)}
-.lt-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
-.lt-tabs label{cursor:pointer;border:1px solid var(--lightgray);border-radius:999px;padding:.25rem .75rem;font-size:.85rem;color:var(--darkgray);background:var(--light);user-select:none}
-.lt-tabs label:hover{border-color:var(--secondary)}
-.lt-tabs label b{color:var(--secondary);margin-right:.3rem}
-.lt-panel{display:none;font-size:.9rem;line-height:1.5}
-.lt-panel p{margin:.3rem 0 .6rem}
-.lt-panel pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:var(--highlight);border-radius:6px;padding:.6rem .7rem;margin:.4rem 0 .7rem}
-.lt-tag{display:inline-block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);margin-bottom:.2rem}
-.lt-note{border-left:3px solid var(--secondary);padding:.2rem .7rem;margin:.6rem 0;color:var(--darkgray)}
-.lt-base{border-left:3px solid var(--gray)}
-#lt1:checked~.lt-tabs label[for=lt1],#lt2:checked~.lt-tabs label[for=lt2],#lt3:checked~.lt-tabs label[for=lt3],#lt4:checked~.lt-tabs label[for=lt4],#lt5:checked~.lt-tabs label[for=lt5]{border-color:var(--secondary);background:var(--highlight);color:var(--dark)}
-#lt1:checked~.lt-p1,#lt2:checked~.lt-p2,#lt3:checked~.lt-p3,#lt4:checked~.lt-p4,#lt5:checked~.lt-p5{display:block}
-#lt1:focus-visible~.lt-tabs label[for=lt1],#lt2:focus-visible~.lt-tabs label[for=lt2],#lt3:focus-visible~.lt-tabs label[for=lt3],#lt4:focus-visible~.lt-tabs label[for=lt4],#lt5:focus-visible~.lt-tabs label[for=lt5]{outline:2px solid var(--secondary)}
+.lf{--off:#AD3B6E;--live:#3B6EAD;--lit:#7A7A7A;margin:1.6rem 0 .4rem;border:1px solid var(--lightgray);border-radius:12px;padding:1rem;background:var(--light);font-size:.9rem}
+.lf input{position:absolute;opacity:0;pointer-events:none}
+.lf-tabs{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+.lf-tabs label{cursor:pointer;border:1px solid var(--lightgray);border-radius:999px;padding:.22rem .7rem;font-size:.82rem;color:var(--darkgray);user-select:none;background:var(--light)}
+.lf-tabs label:hover{border-color:var(--secondary)}
+.lf-tabs label b{color:var(--secondary);margin-right:.25rem}
+.lf-d{display:grid;grid-template-columns:minmax(0,1fr) 2.2rem minmax(0,1fr) 4.6rem minmax(0,1.5fr);grid-template-rows:auto 2rem auto;align-items:stretch}
+.lf-n{border:1.5px solid var(--lightgray);border-radius:10px;padding:.55rem .65rem;background:var(--light);transition:border-color .2s,box-shadow .2s,opacity .2s;line-height:1.35}
+.lf-n h4{margin:0 0 .25rem;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);font-weight:600}
+.lf-n p{margin:0;font-size:.84rem}
+.lf-q{grid-column:1;grid-row:1}
+.lf-m{grid-column:3;grid-row:1;display:flex;flex-direction:column;justify-content:center}
+.lf-t{grid-column:5;grid-row:1/4}
+.lf-a{grid-column:3;grid-row:3}
+.lf-ar{display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:1.1rem}
+.lf-a1{grid-column:2;grid-row:1}
+.lf-a2{grid-column:4;grid-row:1;flex-direction:column;font-size:.68rem;line-height:1.2;text-align:center}
+.lf-a2 span{display:block;padding:.15rem 0;border-radius:4px;transition:color .2s,background .2s}
+.lf-a2 i{font-style:normal;font-size:1.05rem}
+.lf-a3{grid-column:3;grid-row:2}
+.lf-loop{grid-column:1;grid-row:3;align-self:center;font-size:.74rem;color:var(--gray);padding-right:.6rem}
+.lf-g{margin:.35rem 0 .1rem;font-size:.7rem;font-weight:600;letter-spacing:.03em}
+.lf-g.off{color:var(--off)}.lf-g.live{color:var(--live)}.lf-g.lit{color:var(--lit)}
+.lf-c{display:flex;flex-wrap:wrap;gap:.2rem}
+.lf-c code{font-size:.64rem;padding:.05rem .3rem;border-radius:4px;border:1px solid var(--lightgray);background:transparent;color:var(--gray);transition:all .2s}
+.lf-c.off code{border-color:color-mix(in srgb,var(--off) 35%,transparent)}
+.lf-c.live code{border-color:color-mix(in srgb,var(--live) 35%,transparent)}
+.lf-p{display:none;margin-top:1rem;border-top:1px solid var(--lightgray);padding-top:.8rem;line-height:1.5}
+.lf-p p{margin:.2rem 0 .6rem}
+.lf-p pre{white-space:pre-wrap;word-break:break-word;font-size:.76rem;background:var(--highlight);border-radius:6px;padding:.55rem .7rem;margin:.35rem 0 .6rem}
+.lf-k{display:block;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gray);margin-bottom:.15rem}
+.lf-quote{border-left:3px solid var(--secondary);padding:.15rem .75rem;margin:.5rem 0}
+.lf-quote.base{border-left-color:var(--gray)}
+.lf-fine{color:var(--gray);font-size:.78rem}
+/* active states */
+#lf1:checked~.lf-tabs label[for=lf1],#lf2:checked~.lf-tabs label[for=lf2],#lf3:checked~.lf-tabs label[for=lf3],#lf4:checked~.lf-tabs label[for=lf4],#lf5:checked~.lf-tabs label[for=lf5],#lf6:checked~.lf-tabs label[for=lf6]{border-color:var(--secondary);background:var(--highlight);color:var(--dark)}
+#lf1:focus-visible~.lf-tabs label[for=lf1],#lf2:focus-visible~.lf-tabs label[for=lf2],#lf3:focus-visible~.lf-tabs label[for=lf3],#lf4:focus-visible~.lf-tabs label[for=lf4],#lf5:focus-visible~.lf-tabs label[for=lf5],#lf6:focus-visible~.lf-tabs label[for=lf6]{outline:2px solid var(--secondary)}
+#lf1:checked~.lf-p1,#lf2:checked~.lf-p2,#lf3:checked~.lf-p3,#lf4:checked~.lf-p4,#lf5:checked~.lf-p5,#lf6:checked~.lf-p6{display:block}
+#lf1:checked~.lf-d .lf-q,#lf2:checked~.lf-d .lf-m,#lf3:checked~.lf-d .lf-t,#lf4:checked~.lf-d .lf-m,#lf5:checked~.lf-d .lf-a,#lf6:checked~.lf-d .lf-m,#lf6:checked~.lf-d .lf-a{border-color:var(--secondary);box-shadow:0 0 0 3px var(--highlight)}
+#lf1:checked~.lf-d .lf-a1,#lf5:checked~.lf-d .lf-a3,#lf6:checked~.lf-d .lf-a3,#lf6:checked~.lf-d .lf-a1{color:var(--secondary)}
+#lf3:checked~.lf-d .lf-a2 .go,#lf4:checked~.lf-d .lf-a2 .back{color:var(--secondary);background:var(--highlight)}
+#lf3:checked~.lf-d .lf-c code.u,#lf4:checked~.lf-d .lf-c code.u,#lf5:checked~.lf-d .lf-c code.u{color:#fff;background:var(--off);border-color:var(--off)}
+#lf6:checked~.lf-d .lf-t,#lf6:checked~.lf-d .lf-a2{opacity:.25}
+#lf6:checked~.lf-d .lf-loop{visibility:hidden}
+@media (max-width:640px){
+.lf-d{grid-template-columns:1fr;grid-template-rows:none}
+.lf-q,.lf-m,.lf-t,.lf-a,.lf-ar,.lf-loop{grid-column:1;grid-row:auto}
+.lf-a1,.lf-a3{height:1.6rem}.lf-a1{font-size:0}.lf-a1::after{content:"↓";font-size:1.1rem}.lf-a2 i{font-size:0}.lf-a2 .go i::after{content:"↓";font-size:1.05rem}.lf-a2 .back i::after{content:"↑";font-size:1.05rem}
+.lf-a2{flex-direction:row;gap:.8rem;padding:.3rem 0}
+.lf-q{order:1}.lf-a1{order:2}.lf-m{order:3}.lf-a2{order:4}.lf-t{order:5}.lf-a3{order:6}.lf-a{order:7}.lf-loop{order:8;padding:.4rem 0 0}
+}
 </style>
-<div class="lt-fig" role="group" aria-label="Figure 3: one question, step by step">
-<p class="lt-q"><strong>Question:</strong> “Is <em>Lactobacillus reuteri</em> homo- or heterofermentative, and who says so?”</p>
-<input type="radio" name="lt" id="lt1" checked><input type="radio" name="lt" id="lt2"><input type="radio" name="lt" id="lt3"><input type="radio" name="lt" id="lt4"><input type="radio" name="lt" id="lt5">
-<div class="lt-tabs"><label for="lt1"><b>1</b>Thought</label><label for="lt2"><b>2</b>Action</label><label for="lt3"><b>3</b>Observation</label><label for="lt4"><b>4</b>Answer</label><label for="lt5"><b>vs</b>Same model, no tools</label></div>
-<div class="lt-panel lt-p1"><span class="lt-tag">Step 1 · the model reads the question</span><p>The question uses an old name and asks for a source. The model needs two records: the fermentation type, and what <em>Lactobacillus reuteri</em> is called now. It does not answer yet.</p><p style="color:var(--gray);font-size:.8rem">This step is my summary of why the next call makes sense; the model’s own reasoning is not logged.</p></div>
-<div class="lt-panel lt-p2"><span class="lt-tag">Step 2 · the model calls two tools at once</span>
+<div class="lf" role="group" aria-label="Figure 2: how LactobacillaceaeAI answers one real question">
+<input type="radio" name="lf" id="lf1" checked><input type="radio" name="lf" id="lf2"><input type="radio" name="lf" id="lf3"><input type="radio" name="lf" id="lf4"><input type="radio" name="lf" id="lf5"><input type="radio" name="lf" id="lf6">
+<div class="lf-tabs"><label for="lf1"><b>1</b>Question</label><label for="lf2"><b>2</b>Thought</label><label for="lf3"><b>3</b>Action</label><label for="lf4"><b>4</b>Observation</label><label for="lf5"><b>5</b>Answer</label><label for="lf6"><b>vs</b>Same model, no tools</label></div>
+<div class="lf-d">
+<div class="lf-n lf-q"><h4>Question</h4><p>“Is <em>Lactobacillus reuteri</em> homo- or heterofermentative, and who says so?”</p></div>
+<div class="lf-ar lf-a1">→</div>
+<div class="lf-n lf-m"><h4>Model</h4><p><strong>Claude Haiku 5.5</strong><br>reads the question, picks tools, writes the answer</p></div>
+<div class="lf-ar lf-a2"><span class="go"><i>→</i><br>Action</span><span class="back"><i>←</i><br>Observation</span></div>
+<div class="lf-n lf-t"><h4>21 tools</h4>
+<div class="lf-g off">15 offline lookups · curated tables</div>
+<div class="lf-c off"><code class="u">map_old_name</code><code>lookup_species</code><code>get_type_genome</code><code>lookup_genus</code><code class="u">lookup_fermentation</code><code>lookup_pathway</code><code>lookup_gene</code><code>gene_distribution</code><code>lookup_lifestyle</code><code>lookup_isolation</code><code>names_by_year</code><code>name_changes</code><code>whats_new</code><code>explain_decision</code><code>get_expert_notes</code></div>
+<div class="lf-g live">4 live checks</div>
+<div class="lf-c live"><code>ncbi_name_check</code><code>ncbi_genome_lookup</code><code>lpsn_lookup</code><code>search_pubmed</code></div>
+<div class="lf-g lit">2 literature searches</div>
+<div class="lf-c lit"><code>search_papers</code><code>search_canon</code></div>
+</div>
+<div class="lf-ar lf-a3">↓</div>
+<div class="lf-loop">↻ Action and Observation repeat, up to 8 steps</div>
+<div class="lf-n lf-a"><h4>Answer</h4><p>from the records, with a DOI, or “not in the database”</p></div>
+</div>
+<div class="lf-p lf-p1"><span class="lf-k">1 · Question</span><p>A real question, asked on 29 November 2026. It uses an old name and asks for a source.</p></div>
+<div class="lf-p lf-p2"><span class="lf-k">2 · Thought</span><p>The model needs two records before it can answer: the fermentation type, and what <em>Lactobacillus reuteri</em> is called now. It does not answer yet.</p><p class="lf-fine">This step is my summary of why the next call makes sense; the model’s own reasoning is not logged.</p></div>
+<div class="lf-p lf-p3"><span class="lf-k">3 · Action: two tool calls at once</span>
 <pre>lookup_fermentation(name = "Lactobacillus reuteri")
 map_old_name(name = "Lactobacillus reuteri")</pre>
-<p>Both are offline lookups on the curated tables. They run on the server, not in the model.</p></div>
-<div class="lt-panel lt-p3"><span class="lt-tag">Step 3 · what the tools returned (excerpt)</span>
+<p>Both are offline lookups on the curated tables, highlighted among the 21 tools above. They run on the server, not in the model.</p></div>
+<div class="lf-p lf-p4"><span class="lf-k">4 · Observation: what the tools returned (excerpt)</span>
 <pre>lookup_fermentation →
   name: Limosilactobacillus reuteri
   fermentation_type: heterofermentative
@@ -106,25 +153,23 @@ map_old_name(name = "Lactobacillus reuteri")</pre>
   lpsn_status: validly published under the ICNP; correct name
   lpsn_record: https://doi.org/10.83108/rn.10805</pre>
 <p>Every DOI the answer will use is already here. The record also says how far the claim reaches: the type is recorded for the genus, not measured for this species.</p></div>
-<div class="lt-panel lt-p4"><span class="lt-tag">Step 4 · the answer, written from the records</span>
-<p class="lt-note"><strong>Heterofermentative, as recorded for its genus <em>Limosilactobacillus</em>.</strong> The current name is <strong><em>Limosilactobacillus reuteri</em></strong> (formerly <em>Lactobacillus reuteri</em>). The classification comes from Qiao &amp; Gänzle 2026, Table 1 (<a href="https://doi.org/10.1016/j.fm.2025.104945">10.1016/j.fm.2025.104945</a>). That table is modified from Gänzle 2015 (<a href="https://doi.org/10.1016/j.cofs.2015.03.001">10.1016/j.cofs.2015.03.001</a>) and Qiao et al. 2022. Table 1 is a group-level summary, so the same type applies to the other species in the genus.</p>
+<div class="lf-p lf-p5"><span class="lf-k">5 · Answer, written from the records</span>
+<p class="lf-quote"><strong>Heterofermentative, as recorded for its genus <em>Limosilactobacillus</em>.</strong> The current name is <strong><em>Limosilactobacillus reuteri</em></strong> (formerly <em>Lactobacillus reuteri</em>). The classification comes from Qiao &amp; Gänzle 2026, Table 1 (<a href="https://doi.org/10.1016/j.fm.2025.104945">10.1016/j.fm.2025.104945</a>). That table is modified from Gänzle 2015 (<a href="https://doi.org/10.1016/j.cofs.2015.03.001">10.1016/j.cofs.2015.03.001</a>) and Qiao et al. 2022. Table 1 is a group-level summary, so the same type applies to the other species in the genus.</p>
 <p>Two model calls, two tool calls, then stop.</p></div>
-<div class="lt-panel lt-p5"><span class="lt-tag">The same question, same model and settings, no tools</span>
-<p class="lt-note lt-base">“<em>Lactobacillus reuteri</em> is <strong>heterofermentative</strong>. It ferments glucose through the phosphoketolase pathway… The classification is usually attributed to the species description and later compilations… I’m less certain of the exact author list and journal for the 1980 paper, so please check it before citing.” It then adds a type strain nobody asked for, with “please verify”.</p>
-<p>The fact is right, but the sources are from memory and it cannot show the reader where to check. It gives no DOI and no record, and it does not say whether the type was measured for the species or recorded for the genus.</p></div>
+<div class="lf-p lf-p6"><span class="lf-k">Same question · same model and settings · no tools</span>
+<p class="lf-quote base">“<em>Lactobacillus reuteri</em> is <strong>heterofermentative</strong>. It ferments glucose through the phosphoketolase pathway… The classification is usually attributed to the species description and later compilations… I’m less certain of the exact author list and journal for the 1980 paper, so please check it before citing.”</p>
+<p>The fact is right, but the sources come from memory and it cannot show the reader where to check. It gives no DOI and no record, does not say whether the type was measured for the species or recorded for the genus, and adds a type strain nobody asked for.</p></div>
 </div>
-<p><strong>Figure 3.</strong> One real question, step by step. Click a step. The trace was recorded on 29 November 2026 with the same agent that runs the chat box; the “no tools” answer is the same model with the benchmark’s baseline settings, asked the same day. Tool output is shortened and reformatted from JSON; no values are changed.</p>
+<p><strong>Figure 2.</strong> How <em>Lactobacillaceae</em>AI answers a question, shown on one real trace. Click the steps. The model picks tools (Action), reads what they return (Observation), and repeats for at most 8 steps before writing the answer; every DOI, accession or link in the answer comes back from a tool. The trace was recorded on 29 November 2026 with the agent that runs the chat box; the “no tools” answer is the same model with the benchmark’s baseline settings, asked the same day. Tool output is shortened and reformatted from JSON; no values are changed.</p>
 
-## Three things I learned
+*Lactobacillaceae*AI runs on Claude Haiku 5.5 with **21 tools**, and stops after at most 8 steps:
 
-**1. Curation is the work; the AI is the easy part.**
-Most of this data cannot be scraped. The metabolism layer comes from our review: 98 enzyme slots, with the share of genomes encoding each across 36 genera and 99 species ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)). The paper shows these only as heatmap colour, so the values were rebuilt from the analysis. Lifestyle per species comes from my thesis ([Qiao 2025](https://doi.org/10.7939/83003)). Where sources disagree, the rule is written down: follow LPSN and NCBI. Applying it, 13 old names that appear only in LactoTax were found in neither LPSN nor NCBI. They stay searchable but are not counted.
+- **15 offline lookups** on the curated tables: old name → current name, species, genus, type-strain genome, fermentation type, 13 carbohydrate pathways, which genera encode an enzyme, lifestyle, isolation source, names per year.
+- **4 live checks** against NCBI Taxonomy, NCBI Datasets, LPSN and PubMed, for "is this still current?".
+- **2 literature searches**: the 381 papers LPSN links to these names, and the full text of 8 core papers.
 
-**2. "Not in the database" has to be a state, not a hope.**
-Asking a model to be careful does not make it careful. Here the model can only report what a tool returned, so a missing record stays missing. Asked which species encode maltose phosphorylase, *Lactobacillaceae*AI said its sources hold no per-species list. That is true: our 2026 review did not map that enzyme. A general AI answered the same question with a confident table of species.
+The model never types a DOI, an accession or a link itself. Tools return them. The idea is the same as [GeneGPT](https://doi.org/10.1093/bioinformatics/btae075), which had a model call NCBI's web APIs instead of recalling gene facts.
 
-**3. Tell the model what to do, and show it.**
-My first answer-style file was a list of don'ts, and the habits slipped through. Rewritten as positive rules with example answers, it worked. That is also [Anthropic's own advice](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): tell Claude what to do instead of what not to do. To change how an answer reads, I now edit an example, not the code.
 
 ## Does it work?
 
@@ -139,13 +184,25 @@ I wrote a 146-question benchmark in 19 categories: name changes, type strains an
 | a strain, accession or DOI given where it should have declined or not been asked | **1** | 5 |
 
 ![[lactobacillaceaeai-benchmark.png]]
-**Figure 4.** Benchmark results, run 22 November 2026: 146 questions in 19 categories. Claude Haiku 5.5 with the curated resource and its tools, against the same model with the same settings and no tools. Answers were graded automatically by a script against the curated release.
+
+**Figure 3.** Benchmark results, run 22 November 2026: 146 questions in 19 categories. Claude Haiku 5.5 with the curated resource and its tools, against the same model with the same settings and no tools. Answers were graded automatically by a script against the curated release.
 
 The caveats, stated plainly. The questions are generated from the same curated release, so the benchmark tests whether the agent reads the resource correctly, not whether the resource is complete. I loosened the automatic grader after seeing answers, and each rule is recorded. Expert grading is still to come.
 
 > [!note] Where the agent needed help
 > - **One unasked record.** In the benchmark the agent gave a real species' correct record when nobody had asked for it (the one entry in the last row of the table). A style rule in its answer guide now covers this case.
 > - **One error only a person could catch.** Asked about a fake *Weissella* name, the agent refused correctly, then called *Weissella* "outside the *Lactobacillaceae*". That was true before 2020. **The model's memory was out of date. The resource was not.**
+
+## Three things I learned
+
+**1. Curation is the work; the AI is the easy part.**
+Most of this data cannot be scraped. The metabolism layer comes from our review: 98 enzyme slots, with the share of genomes encoding each across 36 genera and 99 species ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)). The paper shows these only as heatmap colour, so the values were rebuilt from the analysis. Lifestyle per species comes from my thesis ([Qiao 2025](https://doi.org/10.7939/83003)). Where sources disagree, the rule is written down: follow LPSN and NCBI. Applying it, 13 old names that appear only in LactoTax were found in neither LPSN nor NCBI. They stay searchable but are not counted.
+
+**2. "Not in the database" has to be a state, not a hope.**
+Asking a model to be careful does not make it careful. Here the model can only report what a tool returned, so a missing record stays missing. Asked which species encode maltose phosphorylase, *Lactobacillaceae*AI said its sources hold no per-species list. That is true: our 2026 review did not map that enzyme. A general AI answered the same question with a confident table of species.
+
+**3. Tell the model what to do, and show it.**
+My first answer-style file was a list of don'ts, and the habits slipped through. Rewritten as positive rules with example answers, it worked. That is also [Anthropic's own advice](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): tell Claude what to do instead of what not to do. To change how an answer reads, I now edit an example, not the code.
 
 ## Conclusion
 
