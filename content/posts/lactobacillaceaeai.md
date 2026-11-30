@@ -7,15 +7,21 @@ Nanzhen Qiao, November 2026
 
 ## Summary
 
-***Lactobacillaceae*AI** answers questions about *Lactobacillaceae* from a curated resource kept by [Nanzhen Qiao](https://nanzhen102.github.io) and [Michael Gänzle](https://apps.ualberta.ca/directory/person/mgaenzle). It runs on Claude Haiku 5.5 (Anthropic's fastest, cheapest model) with 21 tools. On 146 test questions, the same model scored **145 with the tools** and **51 without**. With tools, it refused 10 of 10 fake species (4 without) and gave the right type strain 12 of 12 times (1 without).
+***Lactobacillaceae*AI** is a chat assistant that answers questions about *Lactobacillaceae* from a curated resource kept by [Nanzhen Qiao](https://nanzhen102.github.io) and [Michael Gänzle](https://apps.ualberta.ca/directory/person/mgaenzle). It runs on Claude Haiku 5.5 (Anthropic's fastest, cheapest model) with 21 tools. On 146 test questions, the same model scored **145 with the tools** and **51 without**; with tools, it rejected all 10 made-up species (4 without) and gave the right type strain 12 of 12 times (1 without).
 
 ## Motivation
 
-In April 2020, [Zheng et al.](https://doi.org/10.1099/ijsem.0.004107) split *Lactobacillus* into 25 genera, 23 of them new, and merged *Leuconostocaceae* into *Lactobacillaceae*. Each new genus groups species with shared ecology and metabolism. *L. casei* is now *Lacticaseibacillus casei*; *L. reuteri* is *Limosilactobacillus reuteri*. Decades of probiotic, dairy and sourdough papers now use old names.
+In April 2020, [Zheng et al.](https://doi.org/10.1099/ijsem.0.004107) split *Lactobacillus* into 25 genera, 23 of them new, and merged *Leuconostocaceae* into *Lactobacillaceae*. The new genera follow whole-genome phylogeny, and each groups species with shared ecology and metabolism, so a name now tells you something about the organism. The change also renamed most of the species behind decades of probiotic, dairy and sourdough research: *L. casei* became *Lacticaseibacillus casei*, and *L. reuteri* became *Limosilactobacillus reuteri*.
 
-[LPSN](https://doi.org/10.1099/ijsem.0.004332) covers names, their status and type strains. [LactoTax](https://www.lactobacillus.ualberta.ca/), built by Sander Wuyts, maps old names to new ones for the lactobacilli and was last updated on 2 April 2025.
+A microbiologist's everyday questions cut across sources. What is this species called now? Is it homo- or heterofermentative? Which type strain and genome represent it? Where was it isolated? Each answer sits in a different place:
 
-General AI answers such questions from its training data, which may predate 2020. In a July study, 57 language models treated a made-up bacterial name as a real species in 33.6% of answers ([Münch et al. 2026](https://doi.org/10.1186/s13059-026-04207-7)). Figure 1 shows one question and three answers.
+- [LPSN](https://doi.org/10.1099/ijsem.0.004332) is the authority for names, their status and type strains. Fermentation type, lifestyle and the choice of a type-strain genome lie outside its scope.
+- [LactoTax](https://www.lactobacillus.ualberta.ca/), built by Sander Wuyts, translates old lactobacilli names into new ones. Its last update was on 2 April 2025.
+- Fermentation type, lifestyle and isolation source are spread across reviews, original species descriptions and genome databases.
+
+General AI offers one fluent answer instead, drawn from training data that may predate 2020 and often without sources. In a July study, 57 language models treated a made-up bacterial name as a real species in 33.6% of answers ([Münch et al. 2026](https://doi.org/10.1186/s13059-026-04207-7)). Figure 1 shows the same problem for *Lactobacillaceae*.
+
+What is missing is one checked source for these facts, and an assistant that answers from it and shows where each fact comes from. *Lactobacillaceae*AI is built to be that.
 
 <style>
 .f1{margin:1.4rem 0 .4rem;font-size:.86rem}
@@ -408,7 +414,7 @@ The resource on my website covers **38 genera, 477 species and subspecies, and 3
 
 **Figure 2.** The live agent. Click an example or ask your own question.
 
-## Designing the Agent framework
+## How it works
 
 *Lactobacillaceae*AI reads a question, looks the answer up in the curated tables or checks NCBI, LPSN and PubMed live, and writes its answer only from what those lookups return, with their sources.
 
@@ -459,7 +465,7 @@ Every DOI and link comes from a tool, as in [GeneGPT](https://doi.org/10.1093/bi
 
 ## Results
 
-I wrote 146 questions in 19 categories, from name changes to made-up species. Same model and settings, with and without tools (Figure 4):
+To test it, I wrote 146 questions in 19 categories, from name changes to made-up species, and asked each one to the same model with and without the tools (Figure 4).
 
 ![[lactobacillaceaeai-benchmark.png]]
 
