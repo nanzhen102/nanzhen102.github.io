@@ -467,10 +467,6 @@ I wrote 146 questions in 19 categories, from name changes to made-up species. Sa
 
 Caveats: the questions come from the same curated release, so the test measures how well the agent reads the resource; the resource itself is checked against LPSN. I loosened the grader after seeing answers (each change is recorded). Expert grading is next.
 
-## Conclusion
-
-The answers are right because the resource is right. Next, the same resource can make them richer: lifestyle, isolation source and metabolism are already curated (Figure 3).
-
 ## Try *Lactobacillaceae*AI
 
 Try it in Figure 2 above, or on the [*Lactobacillaceae* page](https://nanzhen102.github.io/lactobacillaceae#ask). Ask something you already know, and tell me where it is wrong.
