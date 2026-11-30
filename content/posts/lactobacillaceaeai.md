@@ -1,33 +1,27 @@
 ---
-title: "LactobacillaceaeAI: an AI that answers from a source, not from memory"
-date: 2026-11-27
+title: "LactobacillaceaeAI: answers from an expert-curated source, not from memory"
+date: 2026-11-29
 unlisted: true
 ---
-*In 2020 most lactobacilli got new names ([Zheng et al. 2020](https://doi.org/10.1099/ijsem.0.004107)). Their fermentation types now follow a two-type scheme, homo- or heterofermentative ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)), and their lifestyles have been reassigned species by species ([Qiao 2025](https://doi.org/10.7939/83003), building on [Duar et al. 2017](https://doi.org/10.1093/femsre/fux030)). Asked without a source, a general AI model gave the wrong current name for 6 of 12 renamed species, kept the old name for one more, and often sounded sure. So I built a small agent that answers only from a curated list, cites a DOI for every claim, and says "not in the database" when that is the truth.*
+Nanzhen Qiao, Noah [surname], Michael Gänzle · November 2026
 
 ## Summary
 
-***Lactobacillaceae*AI** is a chat agent on top of a curated *Lactobacillaceae* resource: 38 genera, 477 species and subspecies, and 307 old names mapped to current names. It runs on Claude Haiku 5.5 with 21 tools and answers only from what the tools return. On a 146-question benchmark, the same model answered 145 correctly with the tools and 51 without them. With the tools it refused 10 of 10 made-up species names (4 of 10 without) and gave the correct type strain 12 of 12 times (1 of 12 without). So far the chat box has cost about 2 CAD in total.
+***Lactobacillaceae*AI** is a chat agent on top of a curated *Lactobacillaceae* resource kept up to date by [Nanzhen Qiao](https://nanzhen102.github.io) and [Michael Gänzle](https://apps.ualberta.ca/directory/person/mgaenzle). It runs on Claude Haiku 5.5 with 21 tools and answers only from what the tools return (cheap . On a 146-question benchmark, the same model answered **145 correctly with the tools** and **51 without them**. With the tools it refused 10 of 10 made-up species names (4 of 10 without) and gave the correct type strain 12 of 12 times (1 of 12 without). The difference comes from the curated resource, not the model: with something to look at, a small model stops guessing.
 
-## One paper, 23 new genera
+## Motivation
 
-In April 2020, one paper split *Lactobacillus* into 25 genera, 23 of them new, and folded *Leuconostocaceae* into *Lactobacillaceae* ([Zheng et al. 2020](https://doi.org/10.1099/ijsem.0.004107)). *Lactobacillus casei* became *Lacticaseibacillus casei*. *L. reuteri* became *Limosilactobacillus reuteri*. *L. plantarum* became *Lactiplantibacillus plantarum*.
+In April 2020, [Zheng et al.](https://doi.org/10.1099/ijsem.0.004107) split *Lactobacillus* into 25 genera, 23 of them new, and folded *Leuconostocaceae* into *Lactobacillaceae*. The split was based on whole-genome phylogeny, so that each new genus groups species with shared ecology and metabolism. *Lactobacillus casei* became *Lacticaseibacillus casei*, *L. reuteri* became *Limosilactobacillus reuteri*, and *L. plantarum* became *Lactiplantibacillus plantarum*. The split was right for the science, but it also turned decades of probiotic, dairy and sourdough literature into old names overnight.
 
-The split was right for the science: each new genus groups species that share ecology and metabolism. It also turned decades of probiotic, dairy and sourdough literature into old names overnight.
+There are good places to look a name up. [LPSN](https://doi.org/10.1099/ijsem.0.004332) is the reference for names with standing in nomenclature. [LactoTax](https://www.lactobacillus.ualberta.ca/), built by Sander Wuyts with the 2020 authors, translates old names to new ones. Each answers one kind of question. LPSN covers nomenclature (names, status, type strains) but not fermentation type, lifestyle or which genome represents a type strain. LactoTax was last updated on 2 April 2025, covers species that were once *Lactobacillus* (so not *Leuconostoc*, *Pediococcus* or most of *Weissella*), and only maps old names to new ones. Neither answers the question people actually type: *is* L. reuteri *homo- or heterofermentative, and says who?*
 
-There are good places to look a name up. [LPSN](https://doi.org/10.1099/ijsem.0.004332) is the reference for names with standing in nomenclature. [LactoTax](https://www.lactobacillus.ualberta.ca/), built by Sander Wuyts with the 2020 authors, translates old names to new ones; it was last updated on 2 April 2025. What none of them does is answer the question people actually type: *is* L. reuteri *homo- or heterofermentative, and says who?*
-
-General AI will answer that. It answers from what it absorbed in training, which may be pre-2020 taxonomy, and it does not mark which part it looked up and which part it made up. In my benchmark (below), Claude Haiku 5.5 without tools:
+General AI is now widely used in science, and it will answer that question. But it answers from what it absorbed in training, which may be pre-2020 taxonomy, and it does not mark which part it looked up and which part it made up. This July, a study gave 57 language models 200 made-up bacterial names: in 33.6% of the answers, a model described a species that does not exist ([Münch et al. 2026](https://doi.org/10.1186/s13059-026-04207-7)). For these bacteria the answers cannot be taken on trust. In my benchmark (below), Claude Haiku 5.5 without tools:
 
 - gave the wrong current name for 6 of 12 renamed species and kept the old name for a seventh. *Lactobacillus daowaiensis* became "*Lacticaseibacillus*", not *Lactiplantibacillus*; *L. algidus* stayed "*Lactobacillus*", not *Dellaglioa algida*;
 - missed the fermentation type for 4 of 12 species. Two got the pre-2020 label "facultatively heterofermentative", and two were called heterofermentative where the record says homofermentative;
 - gave the type-strain genome accession for none of 12 species and the type strain for 1 of 12. Here it mostly said it could not answer, which is the right failure.
 
-## How often does "from memory" go wrong?
-
-This July, a study gave 57 language models 200 made-up bacterial names, with a prompt that explicitly allowed "N/A". **In 33.6% of the answers, a model described a species that does not exist.** The rate ran from 0.5% to 92% depending on the model ([Münch et al. 2026](https://doi.org/10.1186/s13059-026-04207-7)).
-
-A bigger model helps. Giving the model something to look at helps more. To check that for these bacteria, I asked three Claude models the same three questions without tools, and asked *Lactobacillaceae*AI too (Figure 1).
+Is a bigger model enough? I asked three Claude models the same three questions without tools, and asked *Lactobacillaceae*AI too (Figure 1).
 
 <style>
 .mc{--ok:#2e7d4f;--bad:#b3261e;--mix:#9a6700;margin:1.4rem 0 .4rem;border:1px solid var(--lightgray);border-radius:12px;padding:1rem;background:var(--light);font-size:.88rem}
@@ -66,7 +60,7 @@ A bigger model helps. Giving the model something to look at helps more. To check
 </div>
 <p><strong>Figure 1.</strong> The same three questions, asked on 29 November 2026 to three Claude models without tools (same system prompt and settings as the benchmark baseline, one run each) and to <em>Lactobacillaceae</em>AI. Click a question; open “Full answer” for the unedited text. Each verdict was checked by hand against the curated resource. One run per model: answers from memory can differ from run to run.</p>
 
-## What I built
+## The curated resource
 
 A curated *Lactobacillaceae* resource on my website: **38 genera, 477 species and subspecies, and 307 old names mapped to the name each one has now**. Each name carries its authority, DOI, type strain and type-strain genome, with fermentation type, metabolism and lifestyle alongside ([nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)).
 
@@ -92,7 +86,7 @@ The two answers, as text:
 
 The second answer matters more than the first.
 
-## How it works
+## Designing the Agent framework
 
 An agent is a model, a set of tools, and a loop. The model reads the question and picks a tool. The tool runs, and its result goes back to the model, which either calls another tool or writes the answer. The Hugging Face agents course calls this the [Thought → Action → Observation cycle](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure); the pattern comes from [ReAct](https://arxiv.org/abs/2210.03629). Anthropic calls the building block an [augmented LLM](https://www.anthropic.com/engineering/building-effective-agents): a model with retrieval, tools and memory.
 
@@ -208,7 +202,7 @@ map_old_name(name = "Lactobacillus reuteri")</pre>
 The model never types a DOI, an accession or a link itself. Tools return them. The idea is the same as [GeneGPT](https://doi.org/10.1093/bioinformatics/btae075), which had a model call NCBI's web APIs instead of recalling gene facts.
 
 
-## Does it work?
+## Results
 
 I wrote a 146-question benchmark in 19 categories: name changes, type strains and genomes, fermentation, pathways, genes, lifestyle, isolation source, made-up names, and questions it should decline. Same model, same settings, with and without the tools:
 
@@ -230,10 +224,12 @@ The caveats, stated plainly. The questions are generated from the same curated r
 > - **One unasked record.** In the benchmark the agent gave a real species' correct record when nobody had asked for it (the one entry in the last row of the table). A style rule in its answer guide now covers this case.
 > - **One error only a person could catch.** Asked about a fake *Weissella* name, the agent refused correctly, then called *Weissella* "outside the *Lactobacillaceae*". That was true before 2020. **The model's memory was out of date. The resource was not.**
 
-## Three things I learned
+## Conclusion and three lessons
+
+The benchmark tests whether the agent reads the resource correctly, not whether the resource is complete, and expert grading is the next step. What makes the answers right is the curated resource, not the model.
 
 **1. Curation is the work; the AI is the easy part.**
-Most of this data cannot be scraped. The metabolism layer comes from our review: 98 enzyme slots, with the share of genomes encoding each across 36 genera and 99 species ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)). The paper shows these only as heatmap colour, so the values were rebuilt from the analysis. Lifestyle per species comes from my thesis ([Qiao 2025](https://doi.org/10.7939/83003)). Where sources disagree, the rule is written down: follow LPSN and NCBI. Applying it, 13 old names that appear only in LactoTax were found in neither LPSN nor NCBI. They stay searchable but are not counted.
+Most of this data cannot be scraped. The metabolism layer comes from our review: 98 enzyme slots, with the share of genomes encoding each across 36 genera and 99 species ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)). The paper shows these only as heatmap colour, so the values were rebuilt from the analysis. Lifestyle per species comes from my thesis ([Qiao 2025](https://doi.org/10.7939/83003)), with the earlier assignments of [Duar et al. 2017](https://doi.org/10.1093/femsre/fux030) alongside. Where sources disagree, the rule is written down: follow LPSN and NCBI. Applying it, 13 old names that appear only in LactoTax were found in neither LPSN nor NCBI. They stay searchable but are not counted.
 
 **2. "Not in the database" has to be a state, not a hope.**
 Asking a model to be careful does not make it careful. Here the model can only report what a tool returned, so a missing record stays missing. Asked which species encode maltose phosphorylase, *Lactobacillaceae*AI said its sources hold no per-species list. That is true: our 2026 review did not map that enzyme. A general AI answered the same question with a confident table of species.
@@ -241,23 +237,18 @@ Asking a model to be careful does not make it careful. Here the model can only r
 **3. Tell the model what to do, and show it.**
 My first answer-style file was a list of don'ts, and the habits slipped through. Rewritten as positive rules with example answers, it worked. That is also [Anthropic's own advice](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices): tell Claude what to do instead of what not to do. To change how an answer reads, I now edit an example, not the code.
 
-## Conclusion
 
-With the right tools, a small model answered 145 of 146 benchmark questions and refused every made-up name; without them, the same model got 51. The benchmark tests whether the agent reads the resource correctly, not whether the resource is complete, and expert grading is the next step. What makes the answers right is the curated resource, not the model.
-
-## What it costs
-
-A small model and a short tool loop. So far, the chat box on the website has cost about 2 CAD in total.
-
-## Try it
+## Try *Lactobacillaceae*AI
 
 The best figure for this post is the chat box itself. Open [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae#ask) and click **Ask *Lactobacillaceae*AI** at the bottom right. Ask it something you already know the answer to, and tell me where it is wrong. Every correction makes the list better for the next person.
 
 ---
 
-## Acknowledgements
+## Citation
 
-Thanks to Michael Gänzle (University of Alberta), co-author of the review the metabolism data come from ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)), for his questions and for testing the chat box. The name map draws on [LPSN](https://lpsn.dsmz.de/) (DSMZ) and [LactoTax](https://www.lactobacillus.ualberta.ca/) (Sander Wuyts and colleagues).
+Please cite this post as:
+
+Nanzhen Qiao, Noah [surname], Michael Gänzle, "LactobacillaceaeAI: answers from an expert-curated source, not from memory", November 2026. https://nanzhen102.github.io/posts/lactobacillaceaeai
 
 ## References
 
@@ -274,8 +265,4 @@ Thanks to Michael Gänzle (University of Alberta), co-author of the review the m
 11. [LactoTax](https://www.lactobacillus.ualberta.ca/), Wuyts S. et al., last updated 2 April 2025
 12. Duar RM, Lin XB, Zheng J, et al. 2017. Lifestyles in transition: evolution and natural history of the genus *Lactobacillus*. *FEMS Microbiol Rev* 41:S27–S48. [10.1093/femsre/fux030](https://doi.org/10.1093/femsre/fux030)
 
-## Citation
 
-Please cite this post as:
-
-Nanzhen Qiao, "LactobacillaceaeAI: an AI that answers from a source, not from memory", November 2026. https://nanzhen102.github.io/lactobacillaceae
