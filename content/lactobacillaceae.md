@@ -355,12 +355,12 @@ date: 2026-11-11
 </section>
 
 <section class="lacto-sec">
-<p class="lacto-hero">289</p>
-<p class="lacto-hero-label">old names of lactobacilli and the name each one has now (281 are old <em>Lactobacillus</em> names), updated on November 23, 2026.</p>
+<p class="lacto-hero">307</p>
+<p class="lacto-hero-label">old names in <em>Lactobacillaceae</em> and the name each one has now (281 are old <em>Lactobacillus</em> names), updated on November 29, 2026.</p>
 <div class="lacto-rename" role="table" aria-label="What happened to the old names">
-<div class="lacto-rename-row" role="row"><strong role="cell">241</strong><span role="cell">got a new genus name; the species name stayed</span><span class="lacto-rename-eg" role="cell">e.g. <em>Lactobacillus casei</em> <span class="lacto-rename-arrow" aria-hidden="true">→</span> <em>Lacticaseibacillus casei</em></span></div>
+<div class="lacto-rename-row" role="row"><strong role="cell">251</strong><span role="cell">got a new genus name; the species name stayed</span><span class="lacto-rename-eg" role="cell">e.g. <em>Lactobacillus casei</em> <span class="lacto-rename-arrow" aria-hidden="true">→</span> <em>Lacticaseibacillus casei</em></span></div>
 <div class="lacto-rename-row" role="row"><strong role="cell">28</strong><span role="cell">got a new genus name and a different species or subspecies name</span><span class="lacto-rename-eg" role="cell">e.g. <em>Lactobacillus cellobiosus</em> <span class="lacto-rename-arrow" aria-hidden="true">→</span> <em>Limosilactobacillus fermentum</em></span></div>
-<div class="lacto-rename-row" role="row"><strong role="cell">12</strong><span role="cell">stayed in the same genus under another name</span><span class="lacto-rename-eg" role="cell">e.g. <em>Lactobacillus bulgaricus</em> <span class="lacto-rename-arrow" aria-hidden="true">→</span> <em>Lactobacillus delbrueckii</em> subsp. <em>bulgaricus</em></span></div>
+<div class="lacto-rename-row" role="row"><strong role="cell">20</strong><span role="cell">stayed in the same genus under another name</span><span class="lacto-rename-eg" role="cell">e.g. <em>Lactobacillus bulgaricus</em> <span class="lacto-rename-arrow" aria-hidden="true">→</span> <em>Lactobacillus delbrueckii</em> subsp. <em>bulgaricus</em></span></div>
 <div class="lacto-rename-row" role="row"><strong role="cell">6</strong><span role="cell">are no longer in <em>Lactobacillaceae</em></span><span class="lacto-rename-eg" role="cell">e.g. <em>Lactobacillus xylosus</em> <span class="lacto-rename-arrow" aria-hidden="true">→</span> <em>Lactococcus lactis</em></span></div>
 <div class="lacto-rename-row" role="row"><strong role="cell">2</strong><span role="cell">have no valid name today</span><span class="lacto-rename-eg" role="cell">e.g. <em>Lactobacillus rogosae</em></span></div>
 </div>
@@ -369,7 +369,7 @@ date: 2026-11-11
 <input type="search" name="q" placeholder="Enter an old species name" aria-label="Old species name" autocomplete="off" autocapitalize="off" spellcheck="false" required />
 <button type="submit">Find the new name</button>
 </form>
-<a class="lacto-go" href="lactobacillaceae-names" data-router-ignore>View all 289 old names <span aria-hidden="true">👉</span></a>
+<a class="lacto-go" href="lactobacillaceae-names" data-router-ignore>View all 307 old names <span aria-hidden="true">👉</span></a>
 </section>
 
 For detailed homofermentative and heterofermentative fermentation, check [Gänzle 2015](https://doi.org/10.1016/j.cofs.2015.03.001) and [Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945). For detailed lifestyle updates, check [Qiao 2025](https://doi.org/10.7939/83003) (PhD thesis, Ch. 6), with [Duar et al. 2017](https://doi.org/10.1093/femsre/fux030) for the original categories, [Nanzhen Qiao](https://www.linkedin.com/in/nanzhen/) and [Michael Gänzle](https://scholar.google.com/citations?user=Zc29kvEAAAAJ&hl=en).

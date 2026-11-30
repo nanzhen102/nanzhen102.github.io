@@ -197,7 +197,7 @@ unlisted: true
 {genus_page.tabs("names")}
 
 <p class="lacto-hero lacto-hero-text">Old name <span aria-hidden="true">→</span><span class="lacto-sr"> to </span> new name</p>
-<p class="lacto-hero-label">Find the name a <em>Lactobacillus</em> species has now, updated on {s['asof']}.</p>
+<p class="lacto-hero-label">Find the name a <em>Lactobacillaceae</em> species has now, updated on {s['asof']}.</p>
 
 <div class="lacto-find">
 <label for="name-search" class="lacto-find-label">Enter a species name</label>

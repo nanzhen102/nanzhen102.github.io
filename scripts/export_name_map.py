@@ -54,7 +54,9 @@ def main():
     assert not [n for n in names if len(n.split()) > 6], "a lookup name reads like a sentence"
     in_scope = [r for r in species if r["rank"] in ("species", "subspecies")]
     assert sum(int(g["n_names_now"]) for g in genera) == len(in_scope), "the genus counts do not add up to the species rows"
-    assert all(int(g["n_from_lactobacillus"]) + int(g["n_described_2020_or_later"]) + int(g["n_moved_from_other_genus"]) == int(g["n_names_now"]) for g in genera)
+    # n_named_before_2020_no_former_name: added 2026-11-29, when the map grew to every genus (e.g. Leuconostoc mesenteroides)
+    assert all(int(g["n_from_lactobacillus"]) + int(g["n_described_2020_or_later"]) + int(g["n_moved_from_other_genus"])
+               + int(g.get("n_named_before_2020_no_former_name") or 0) == int(g["n_names_now"]) for g in genera)
 
     os.makedirs(OUT, exist_ok=True)
     for f in FILES:

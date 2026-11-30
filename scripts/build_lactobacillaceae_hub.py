@@ -193,7 +193,7 @@ date: {iso}
 
 <section class="lacto-sec">
 <p class="lacto-hero">{nm['n_old']}</p>
-<p class="lacto-hero-label">old names of lactobacilli and the name each one has now ({nm['n_lactobacillus']} are old <em>Lactobacillus</em> names), updated on {nm['asof']}.</p>
+<p class="lacto-hero-label">old names in <em>Lactobacillaceae</em> and the name each one has now ({nm['n_lactobacillus']} are old <em>Lactobacillus</em> names), updated on {nm['asof']}.</p>
 <div class="lacto-rename" role="table" aria-label="What happened to the old names">
 {rename_rows}
 </div>
