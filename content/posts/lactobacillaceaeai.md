@@ -55,7 +55,7 @@ To see the difference, I asked three AIs the same question (Figure 1):
 <p>In 2020, Zheng et al. split <em>Lactobacillus</em> into 25 genera: an emended <em>Lactobacillus</em>, <em>Paralactobacillus</em>, and 23 new genera… The same paper merged the former family <em>Leuconostocaceae</em> (<em>Leuconostoc</em>, <em>Weissella</em>, <em>Oenococcus</em>, <em>Fructobacillus</em>) into <em>Lactobacillaceae</em>, <mark class="bad">along with <em>Pediococcus</em></mark>.</p>
 <p><mark class="bad">A 2025 preprint puts the family at 36 genera with validly published names.</mark> <mark class="meh">New species are still being described regularly, many of them from plants and from the guts of insects…</mark></p>
 <p>The genera fall roughly into homofermentative and heterofermentative groups, and their lifestyles range from free-living to strictly host-adapted…</p></div>
-<p class="f1-n"><b class="bad">Wrong:</b> <em>Pediococcus</em> was already in the family; 37 genera are validly published, not 36. <b class="meh">Missing:</b> no species count. Flags its own uncertainty and points to LPSN.</p></div>
+<p class="f1-n"><b class="bad">Wrong:</b> <em>Pediococcus</em> was already in the family; 37 genera are validly published, not 36. <b class="meh">Missing:</b> no species count. Unsure only of the genus count, and points to LPSN.</p></div>
 <div class="f1-c"><div class="f1-t"><strong>Google AI mode <span style="font-weight:400">says</span></strong><span>⭐️</span></div><span class="f1-sub">web search</span>
 <div class="f1-a"><p>The family <em>Lactobacillaceae</em> (phylum Bacillota) is the largest group of lactic acid bacteria, comprising <mark class="meh">over 35 validly published genera and 350+ species</mark>…</p>
 <ul><li>2020 restructuring: split into 25 genera; <em>Leuconostocaceae</em> merged in. Newer genera like <em>Periweissella</em> were added subsequently.</li>
@@ -73,7 +73,7 @@ To see the difference, I asked three AIs the same question (Figure 1):
 </div></div>
 <p><strong>Figure 1.</strong> The same question, November 2026, one run each; answers shortened (…) where they ran long. Each claim checked against the curated release and LPSN. ⭐️⭐️⭐️ right, with sources · ⭐️ partly right. Google AI mode searches the web, so this is not a no-tools test.</p>
 
-**Only *Lactobacillaceae*AI's answer had no errors, and every number came with a source.**
+**Only *Lactobacillaceae*AI gave exact counts, each with a source, from data curated by *Lactobacillaceae* researchers and checked against LPSN.**
 
 ## The curated resource
 
