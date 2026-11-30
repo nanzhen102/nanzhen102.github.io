@@ -51,20 +51,20 @@ To see the difference, I asked three AIs the same question (Figure 1):
 <div class="f1-box"><p><strong>Same question, three AIs.</strong> “Briefly summarize the genus/species info of <em>Lactobacillaceae</em>, limit within 200 words.”</p></div>
 <div class="f1-key"><span><mark class="bad">red</mark> wrong</span><span><mark class="meh">amber</mark> vague, outdated or unsourced</span><span>unmarked: checked, correct</span></div>
 <div class="f1-grid">
-<div class="f1-c"><div class="f1-t"><strong><span style="font-weight:400">The answer from</span> Claude Opus 5.5</strong><span>⭐️</span></div><span class="f1-sub">Claude app · medium effort</span>
+<div class="f1-c"><div class="f1-t"><strong>Claude Opus 5.5 <span style="font-weight:400">says</span></strong><span>⭐️</span></div><span class="f1-sub">Claude app · medium effort</span>
 <div class="f1-a"><p>The family belongs to phylum Bacillota (formerly Firmicutes), class Bacilli, order Lactobacillales. Before 2020, the genus <em>Lactobacillus</em> alone held more than 260 species.</p>
 <p>In 2020, Zheng et al. split <em>Lactobacillus</em> into 25 genera: an emended <em>Lactobacillus</em>, <em>Paralactobacillus</em>, and 23 new genera… The same paper merged the former family <em>Leuconostocaceae</em> (<em>Leuconostoc</em>, <em>Weissella</em>, <em>Oenococcus</em>, <em>Fructobacillus</em>) into <em>Lactobacillaceae</em>, <mark class="bad">along with <em>Pediococcus</em></mark>.</p>
 <p><mark class="bad">A 2025 preprint puts the family at 36 genera with validly published names.</mark> <mark class="meh">New species are still being described regularly, many of them from plants and from the guts of insects…</mark></p>
 <p>The genera fall roughly into homofermentative and heterofermentative groups, and their lifestyles range from free-living to strictly host-adapted…</p></div>
 <p class="f1-n"><b class="bad">Wrong:</b> <em>Pediococcus</em> was already in the family; 37 genera are validly published, not 36. <b class="meh">Missing:</b> no species count. Flags its own uncertainty and points to LPSN.</p></div>
-<div class="f1-c"><div class="f1-t"><strong><span style="font-weight:400">The answer from</span> Google AI mode</strong><span>⭐️</span></div><span class="f1-sub">web search</span>
+<div class="f1-c"><div class="f1-t"><strong>Google AI mode <span style="font-weight:400">says</span></strong><span>⭐️</span></div><span class="f1-sub">web search</span>
 <div class="f1-a"><p>The family <em>Lactobacillaceae</em> (phylum Bacillota) is the largest group of lactic acid bacteria, comprising <mark class="meh">over 35 validly published genera and 350+ species</mark>…</p>
 <ul><li>2020 restructuring: split into 25 genera; <em>Leuconostocaceae</em> merged in. Newer genera like <em>Periweissella</em> were added subsequently.</li>
 <li><em>Lactiplantibacillus</em> &amp; <em>Lacticaseibacillus</em>: nomadic, <mark class="bad">facultatively heterofermentative</mark> generalists (e.g., <mark class="meh"><em>L. plantarum</em>, <em>L. rhamnosus</em></mark>).</li>
 <li><em>Limosilactobacillus</em> &amp; <em>Ligilactobacillus</em>: vertebrate gut-adapted.</li>
 <li>Genomes ~1.2 to 4.9 Mb (<mark class="meh">32–63% GC</mark>), reflecting <mark class="bad">three evolutionary strategies: host-adapted, nomadic and free-living</mark>.</li></ul></div>
 <p class="f1-n"><b class="bad">Wrong:</b> “facultatively heterofermentative” is the retired label (now homofermentative); there are five lifestyles, not three. <b class="meh">Vague:</b> 38 genera and 442 species; “<em>L.</em>” now means 8+ genera; lowest GC is 30%. No sources.</p></div>
-<div class="f1-c agent"><div class="f1-t"><strong><span style="font-weight:400">The answer from</span> <em>Lactobacillaceae</em>AI</strong><span>⭐️⭐️⭐️</span></div><span class="f1-sub">Haiku 5.5 + tools</span>
+<div class="f1-c agent"><div class="f1-t"><strong><em>Lactobacillaceae</em>AI <span style="font-weight:400">says</span></strong><span>⭐️⭐️⭐️</span></div><span class="f1-sub">Haiku 5.5 + tools</span>
 <div class="f1-a"><p>The family <em>Lactobacillaceae</em> has 38 genera, 477 taxa (442 species and 35 subspecies), and 19 homofermentative genera, 18 heterofermentative genera and one genus without an assigned type. The family includes <em>Leuconostoc</em>, <em>Weissella</em> and <em>Fructobacillus</em>, since Zheng et al. 2020 merged <em>Leuconostocaceae</em> into it (<a href="https://doi.org/10.1099/ijsem.0.004107">10.1099/ijsem.0.004107</a>).</p>
 <ul><li><mark class="meh">Species</mark> by fermentation type: 247 homofermentative, 229 heterofermentative, and one not yet assessed.</li>
 <li>Largest genera: <em>Lactobacillus</em> (47 species, 56 taxa), <em>Limosilactobacillus</em> (37), <em>Companilactobacillus</em> (36), <em>Lacticaseibacillus</em> (36), <em>Levilactobacillus</em> (32).</li>
@@ -74,9 +74,11 @@ To see the difference, I asked three AIs the same question (Figure 1):
 </div></div>
 <p><strong>Figure 1.</strong> The same question, November 2026, one run each; answers shortened (…) where they ran long. Each claim checked against the curated release and LPSN. ⭐️⭐️⭐️ right, with sources · ⭐️ partly right. Google AI mode searches the web, so this is not a no-tools test.</p>
 
+**Only *Lactobacillaceae*AI's answer had no errors, and every number came with a source.**
+
 ## The curated resource
 
-The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain, type-strain genome and fermentation type; lifestyle and metabolism are curated for many of them (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it, so its answers are trustworthy and verifiable!
+The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain and type-strain genome; fermentation type, lifestyle and metabolism are recorded too (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it, so its answers are trustworthy and verifiable!
 
 ✨✨👇 **Try it.** Click an example below, or ask your own question!
 
@@ -418,7 +420,7 @@ The resource on my website covers **38 genera, 477 species and subspecies, and 3
 
 ## How it works
 
-*Lactobacillaceae*AI reads a question, looks the answer up in the curated tables or checks NCBI, LPSN and PubMed live, and writes its answer only from what those lookups return, with their sources.
+*Lactobacillaceae*AI reads a question, looks the answer up in the curated tables or checks NCBI, LPSN and PubMed live, and writes its answer only from what those lookups return, with their sources. As in [GeneGPT](https://doi.org/10.1093/bioinformatics/btae075), every DOI and link comes from a tool.
 
 Figure 3 shows what it uses today and what comes next:
 
@@ -464,7 +466,6 @@ Figure 3 shows what it uses today and what comes next:
 </div>
 <p><strong>Figure 3.</strong> What <em>Lactobacillaceae</em>AI uses today (green), what is curated but not yet used in overview answers (amber), and what comes next (dashed).</p>
 
-Every DOI and link comes from a tool, as in [GeneGPT](https://doi.org/10.1093/bioinformatics/btae075).
 
 
 ## Results
@@ -474,6 +475,8 @@ To test it, I wrote 146 questions in 19 categories, from name changes to made-up
 ![[lactobacillaceaeai-benchmark.png]]
 
 **Figure 4.** 146 questions in 19 categories, run 22 November 2026 (20 tools at the time). Same model and settings, with and without tools. Graded by script against the curated release.
+
+**With the curated resource and its tools, the same small model went from 51 to 145 correct answers out of 146.**
 
 Caveats: the questions come from the same curated release, so the test measures how well the agent reads the resource; the resource itself is checked against LPSN. I loosened the grader after seeing answers (each change is recorded). Expert grading is next.
 
@@ -489,7 +492,7 @@ Try it in Figure 2 above, or on the [*Lactobacillaceae* page](https://nanzhen102
 
 Please cite this post as:
 
-Nanzhen Qiao, Noah Legall, Michael Gänzle, "LactobacillaceaeAI, part 1: getting the answers right", November 2026. https://nanzhen102.github.io/posts/lactobacillaceaeai
+Nanzhen Qiao, Noah Legall, Michael Gänzle, "*Lactobacillaceae*AI, part 1: getting the answers right", November 2026. https://nanzhen102.github.io/posts/lactobacillaceaeai
 
 ## References
 
