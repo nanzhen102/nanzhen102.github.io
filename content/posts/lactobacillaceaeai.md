@@ -210,7 +210,7 @@ The resource on my website covers **38 genera, 477 species and subspecies, and 3
     })
       .then(function (r) {
         if (r.ok) return r.json();
-        var e = new Error(r.status === 429 ? "Too many questions in the last hour; please try again later."
+        var e = new Error(r.status === 429 ? "You have reached today's limit of 10 questions; please come back tomorrow."
           // 422: the server's input check (question 2-500 characters; a lone emoji counts as 1)
           : r.status === 422 ? "Please ask a question in words (up to 500 characters), " +
             "e.g. “What is Lactobacillus casei called now?”"
