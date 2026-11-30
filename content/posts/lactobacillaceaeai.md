@@ -74,6 +74,8 @@ Ask a general AI "Is *L. reuteri* homo- or heterofermentative, and who says so?"
 
 The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain and type-strain genome, plus fermentation type, metabolism and lifestyle ([nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it.
 
+**Try it.** Click an example below, or ask your own question.
+
 <style>
 .lr-inline{display:flex;flex-direction:column;box-sizing:border-box;height:480px;max-width:640px;margin:1.2rem auto .4rem;padding:0 .9rem .6rem;background:var(--light);border:1px solid var(--lightgray);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
 .lr-inline .lr-head{display:flex;align-items:center;gap:.25rem;padding:.8rem 0 .6rem;border-bottom:1px solid var(--lightgray)}
@@ -410,25 +412,9 @@ The resource on my website covers **38 genera, 477 species and subspecies, and 3
 
 **Figure 2.** The live agent. Click an example or ask your own question.
 
-Two recorded answers (29 November 2026):
-
-> **Q:** What is *Lactobacillus casei* called now?
->
-> **A:** ***Lactobacillus casei*** **is now *Lacticaseibacillus casei*** (authority: (Orla-Jensen 1916) Zheng et al. 2020). The name is validly published under the ICNP, per LPSN (10.83108/rn.10711). This site's name map records the change, taken from LactoTax (LactoTax 2025-04-02).
->
-> *looked up: map_old_name*
-
-> **Q:** What is the type strain of *Lactobacillus fictus*?
->
-> **A:** **The database has no record of *Lactobacillus fictus*, so I cannot give its type strain.** Did you mean one of these? …
->
-> *looked up: lookup_species*
-
-The second answer matters more.
-
 ## Designing the Agent framework
 
-An agent is a model, tools and a loop: the model picks a tool, reads the result, then calls another tool or answers. The Hugging Face course calls this the [Thought → Action → Observation cycle](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure), from [ReAct](https://arxiv.org/abs/2210.03629); Anthropic calls it an [augmented LLM](https://www.anthropic.com/engineering/building-effective-agents).
+*Lactobacillaceae*AI reads a question, looks the answer up in the curated tables or checks NCBI, LPSN and PubMed live, and writes its answer only from what those lookups return, with their sources. It does not answer from memory.
 
 <style>
 .f3{margin:1.4rem 0 .4rem;font-size:.86rem}
@@ -464,7 +450,7 @@ An agent is a model, tools and a loop: the model picks a tool, reads the result,
 </div>
 <div class="f3-h"><span class="f3-dot next"></span>Next</div>
 <div class="f3-g">
-<div class="f3-t next"><b>Richer overviews</b><span>use lifestyle, isolation and metabolism in summary answers</span></div>
+<div class="f3-t next"><b>Richer answers</b><span>updated lifestyles, isolation source and metabolism in overview answers</span></div><div class="f3-t next"><b>Taxonomy for new genomes</b><span>place an uploaded genome in its current genus and species automatically</span></div>
 <div class="f3-t next"><b>Expert grading</b><span>of the 146-question benchmark</span></div>
 <div class="f3-t next"><b>More enzymes</b><span>e.g. maltose phosphorylase</span></div>
 <div class="f3-t next"><b>Your feedback</b><span>tell me where an answer is wrong</span></div>
@@ -497,19 +483,9 @@ Caveats: the questions come from the same curated release, so the test checks th
 > - **An unasked record.** It once gave a real species' record nobody asked for (last row of the table). A style rule now prevents this.
 > - **A slip only a person caught.** It refused a fake *Weissella* name correctly, then called *Weissella* "outside the *Lactobacillaceae*", true only before 2020. The model's memory was out of date; the resource was not.
 
-## Conclusion and three lessons
+## Conclusion
 
 The answers are right because the resource is right, not because of the model. Next, the same resource can make them richer: lifestyle, isolation source and metabolism are already curated (Figure 3).
-
-**1. Curation is the work.**
-Most of this data cannot be scraped. The metabolism data (98 enzyme entries, 36 genera, 99 species) come from our review ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)), rebuilt from the analysis because the paper shows them only as heatmap colours. Lifestyles come from my thesis ([Qiao 2025](https://doi.org/10.7939/83003)), with [Duar et al. 2017](https://doi.org/10.1093/femsre/fux030) alongside. When sources disagree, LPSN and NCBI win; 13 LactoTax-only names stay searchable but are not counted.
-
-**2. "Not in the database" must be real.**
-Telling a model to be careful does not work. Here it can only report what a tool returned. Asked which species encode maltose phosphorylase, it said there is no per-species list, which is true: our 2026 review did not map that enzyme. A general AI gave a confident table.
-
-**3. Show the model what to do.**
-A list of don'ts failed; positive rules with example answers worked, as [Anthropic advises](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). I now change how answers read by editing an example, not the code.
-
 
 ## Try *Lactobacillaceae*AI
 
@@ -533,11 +509,6 @@ Nanzhen Qiao, "LactobacillaceaeAI, part 1: getting the answers right", November 
 4. Münch PC, Safaei N, Mreches R, et al. 2026. Comparative assessment of large language models for microbial phenotype assignment. *Genome Biol* 27:235. [10.1186/s13059-026-04207-7](https://doi.org/10.1186/s13059-026-04207-7)
 5. Parte AC, Sardà Carbasse J, Meier-Kolthoff JP, et al. 2020. List of Prokaryotic names with Standing in Nomenclature (LPSN) moves to the DSMZ. *Int J Syst Evol Microbiol* 70:5607–5612. [10.1099/ijsem.0.004332](https://doi.org/10.1099/ijsem.0.004332)
 6. Jin Q, Yang Y, Chen Q, Lu Z. 2024. GeneGPT: augmenting large language models with domain tools for improved access to biomedical information. *Bioinformatics* 40:btae075. [10.1093/bioinformatics/btae075](https://doi.org/10.1093/bioinformatics/btae075)
-7. Yao S, et al. 2023. ReAct: synergizing reasoning and acting in language models. *ICLR 2023*. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)
-8. Anthropic. 2024. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
-9. Anthropic. [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-10. Hugging Face. [Agents Course, Unit 1: the Thought–Action–Observation cycle](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure)
-11. [LactoTax](https://www.lactobacillus.ualberta.ca/), Wuyts S. et al., last updated 2 April 2025
-12. Duar RM, Lin XB, Zheng J, et al. 2017. Lifestyles in transition: evolution and natural history of the genus *Lactobacillus*. *FEMS Microbiol Rev* 41:S27–S48. [10.1093/femsre/fux030](https://doi.org/10.1093/femsre/fux030)
+7. [LactoTax](https://www.lactobacillus.ualberta.ca/), Wuyts S. et al., last updated 2 April 2025
 
 
