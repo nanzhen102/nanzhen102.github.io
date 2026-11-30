@@ -1,7 +1,6 @@
 ---
 title: "LactobacillaceaeAI, part 1: getting the answers right"
 date: 2026-11-29
-unlisted: true
 ---
 Nanzhen Qiao, November 2026
 
