@@ -415,7 +415,7 @@ The resource on my website covers **38 genera, 477 species and subspecies, and 3
   else restore();
 })();</script>
 
-**Figure 2.** The live *Lactobacillaceae*AI chat box.
+**Figure 2.** The live *Lactobacillaceae*AI chat box. *Each visitor can ask 10 questions a day, and the chat has a shared daily limit. For more information, contact [Nanzhen Qiao](https://www.linkedin.com/in/nanzhen/).*
 
 ## How it works
 
