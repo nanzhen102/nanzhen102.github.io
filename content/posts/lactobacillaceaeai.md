@@ -463,15 +463,7 @@ The model never writes a DOI or link itself; tools return them, as in [GeneGPT](
 
 ## Results
 
-I wrote 146 questions in 19 categories, from name changes to made-up species. Same model and settings, with and without tools:
-
-| | with the resource | same model, no tools |
-|---|---|---|
-| correct | **145/146** | 51/146 |
-| made-up names refused | **10/10** | 4/10 |
-| type strain correct | **12/12** | 1/12 |
-| invented DOIs or links | **0** | 0 |
-| a strain, accession or DOI given where it should have declined or not been asked | **1** | 5 |
+I wrote 146 questions in 19 categories, from name changes to made-up species. Same model and settings, with and without tools (Figure 4):
 
 ![[lactobacillaceaeai-benchmark.png]]
 
@@ -480,7 +472,7 @@ I wrote 146 questions in 19 categories, from name changes to made-up species. Sa
 Caveats: the questions come from the same curated release, so the test checks that the agent reads the resource correctly, not that the resource is complete. I loosened the grader after seeing answers (each change is recorded). Expert grading is next.
 
 > [!note] Where the agent needed help
-> - **An unasked record.** It once gave a real species' record nobody asked for (last row of the table). A style rule now prevents this.
+> - **An unasked record.** It once gave a real species' record nobody asked for. A style rule now prevents this.
 > - **A slip only a person caught.** It refused a fake *Weissella* name correctly, then called *Weissella* "outside the *Lactobacillaceae*", true only before 2020. The model's memory was out of date; the resource was not.
 
 ## Conclusion
