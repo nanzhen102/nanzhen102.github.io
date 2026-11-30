@@ -161,6 +161,10 @@ The best figure for this post is the chat box itself. Open [nanzhen102.github.io
 
 ---
 
+## Acknowledgements
+
+Thanks to Michael Gänzle (University of Alberta), co-author of the review the metabolism data come from ([Qiao & Gänzle 2026](https://doi.org/10.1016/j.fm.2025.104945)), for his questions and for testing the chat box. The name map draws on [LPSN](https://lpsn.dsmz.de/) (DSMZ) and [LactoTax](https://www.lactobacillus.ualberta.ca/) (Sander Wuyts and colleagues).
+
 ## References
 
 1. Zheng J, Wittouck S, Salvetti E, et al. 2020. A taxonomic note on the genus *Lactobacillus*: description of 23 novel genera… *Int J Syst Evol Microbiol* 70:2782–2858. [10.1099/ijsem.0.004107](https://doi.org/10.1099/ijsem.0.004107)
