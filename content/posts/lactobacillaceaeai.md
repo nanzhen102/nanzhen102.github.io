@@ -79,6 +79,12 @@ To see the difference, I asked three AIs the same question (Figure 1):
 
 The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain and type-strain genome; fermentation type, lifestyle and metabolism are recorded too (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it, and every answer comes with sources you can check!
 
+<video controls muted playsinline loop preload="metadata" poster="lactobacillaceaeai-demo-poster.jpg" style="display:block;width:100%;max-width:560px;margin:1.2rem auto .4rem;border-radius:12px;border:1px solid var(--lightgray)" aria-label="Video: LactobacillaceaeAI answering two questions in the chat box">
+<source src="lactobacillaceaeai-demo.mp4" type="video/mp4">
+</video>
+
+**Video.** *Lactobacillaceae*AI answering two questions in the chat box below: a real run, 30 November 2026, with the waits sped up.
+
 ✨✨👇 **Try it.** Click an example below, or ask your own question!
 
 <style>
