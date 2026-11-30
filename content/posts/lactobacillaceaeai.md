@@ -489,9 +489,11 @@ Try it in Figure 2 above, or on the [*Lactobacillaceae* page](https://nanzhen102
 
 ## Citation
 
-Please cite this post as:
+If this resource helps your work, please cite this post:
 
-Nanzhen Qiao, Noah Legall, Michael Gänzle, "*Lactobacillaceae*AI, part 1: getting the answers right", November 2026. https://nanzhen102.github.io/posts/lactobacillaceaeai
+[Nanzhen Qiao](https://www.linkedin.com/in/nanzhen/), Noah Legall, [Michael Gänzle](https://scholar.google.com/citations?user=Zc29kvEAAAAJ&hl=en), "*Lactobacillaceae*AI, part 1: getting the answers right", November 2026. https://nanzhen102.github.io/posts/lactobacillaceaeai
+
+The curated data behind it come from Qiao & Gänzle 2026 and Qiao 2025 (references 2 and 3); please cite those too.
 
 ## References
 
