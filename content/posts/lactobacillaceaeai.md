@@ -19,9 +19,11 @@ A microbiologist's everyday questions cut across sources. What is this species c
 - [LactoTax](https://www.lactobacillus.ualberta.ca/), built by Sander Wuyts, translates old lactobacilli names into new ones. Its last update was on 2 April 2025.
 - Fermentation type, lifestyle and isolation source are spread across reviews, original species descriptions and genome databases.
 
-General AI offers one fluent answer instead, drawn from training data that may predate 2020 and often without sources. In a July study, 57 language models treated a made-up bacterial name as a real species in 33.6% of answers ([Münch et al. 2026](https://doi.org/10.1186/s13059-026-04207-7)). Figure 1 shows the same problem for *Lactobacillaceae*.
+General AI offers one fluent answer instead, drawn from training data that may predate 2020 and often without sources. In a July study, 57 language models treated a made-up bacterial name as a real species in 33.6% of answers ([Münch et al. 2026](https://doi.org/10.1186/s13059-026-04207-7)).
 
 What is missing is one checked source for these facts, and an assistant that answers from it and shows where each fact comes from. *Lactobacillaceae*AI is built to be that.
+
+To see the difference, I asked three AIs the same question (Figure 1):
 
 <style>
 .f1{margin:1.4rem 0 .4rem;font-size:.86rem}
@@ -74,9 +76,9 @@ What is missing is one checked source for these facts, and an assistant that ans
 
 ## The curated resource
 
-The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain, type-strain genome and fermentation type; lifestyle and metabolism are curated for many of them (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it.
+The resource on my website covers **38 genera, 477 species and subspecies, and 307 old names**. Each name has its authority, DOI, type strain, type-strain genome and fermentation type; lifestyle and metabolism are curated for many of them (Figure 3; [nanzhen102.github.io/lactobacillaceae](https://nanzhen102.github.io/lactobacillaceae)). *Lactobacillaceae*AI answers only from it, so its answers are trustworthy and verifiable!
 
-**Try it.** Click an example below, or ask your own question.
+✨✨👇 **Try it.** Click an example below, or ask your own question!
 
 <style>
 .lr-inline{display:flex;flex-direction:column;box-sizing:border-box;height:480px;max-width:640px;margin:1.2rem auto .4rem;padding:0 .9rem .6rem;background:var(--light);border:1px solid var(--lightgray);border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
@@ -477,7 +479,7 @@ Caveats: the questions come from the same curated release, so the test measures 
 
 Try it in Figure 2 above, or on the [*Lactobacillaceae* page](https://nanzhen102.github.io/lactobacillaceae#ask). Ask something you already know, and tell me where it is wrong.
 
-**Part 2**, coming next: how the agent answers a question step by step, and making its answers more informative. Stay tuned.
+**Coming next:** Part 2 of this post, on how the agent answers a question step by step, and how to make its answers more informative. Stay tuned 🤗
 
 ---
 
